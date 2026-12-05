@@ -95,5 +95,5 @@ jobs:
         with:
           name: freebuff-anti-sse42
           path: |
-            cli/bin/freebuff
+            cli/bin/freebuff.exe
             cli/bin/tree-sitter.wasm
