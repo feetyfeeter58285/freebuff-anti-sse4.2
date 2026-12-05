@@ -148,11 +148,13 @@ async function main() {
   })
 
   // Ensure SDK assets exist before compiling the CLI
-  log('Building SDK dependencies...')
-  runCommand('bun', ['run', '--cwd', '../sdk', 'build'], {
-    cwd: cliRoot,
-    env: process.env,
-  })
+  if (process.env.SKIP_SDK_BUILD !== 'true') {
+    log('Building SDK dependencies...')
+    runCommand('bun', ['run', '--cwd', '../sdk', 'build'], {
+      cwd: cliRoot,
+      env: process.env,
+    })
+  }
 
   prepareOpenTuiNativeBundle(targetInfo)
 
