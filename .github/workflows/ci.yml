@@ -44,10 +44,7 @@ jobs:
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
-
-      - name: Build SDK
-        run: bun run build:sdk
-
+        
       - name: Build Freebuff binary
         run: bun freebuff/cli/build.ts 0.0.0-ci
 
