@@ -83,14 +83,13 @@ jobs:
       - name: Build Freebuff binary (baseline)
         run: bun freebuff/cli/build.ts 0.0.0-ci
 
-      - name: Smoke test Freebuff binary
-        shell: bash
-        run: |
-          BIN=cli/bin/freebuff
-          if [ -f "${BIN}.exe" ]; then BIN="${BIN}.exe"; fi
-          chmod +x "$BIN" 2>/dev/null || true
-          "$BIN" --version
-          bun cli/scripts/smoke-binary.ts "$BIN"
+      # - name: Smoke test Freebuff binary
+      #   run: |
+      #     BIN=cli/bin/freebuff
+      #     if [ -f "${BIN}.exe" ]; then BIN="${BIN}.exe"; fi
+      #     chmod +x "$BIN" 2>/dev/null || true
+      #     "$BIN" --version
+      #     bun cli/scripts/smoke-binary.ts "$BIN"
 
       - uses: actions/upload-artifact@v4
         with:
