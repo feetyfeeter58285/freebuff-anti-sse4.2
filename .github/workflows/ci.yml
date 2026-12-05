@@ -69,6 +69,7 @@ jobs:
       OVERRIDE_TARGET: bun-linux-x64-baseline
       OVERRIDE_PLATFORM: linux
       OVERRIDE_ARCH: x64
+      SKIP_SDK_BUILD: 'true'
     steps:
       - uses: actions/checkout@v6
 
