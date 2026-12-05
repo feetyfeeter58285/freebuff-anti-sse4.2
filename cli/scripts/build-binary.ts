@@ -148,6 +148,18 @@ async function main() {
   })
 
   // Ensure SDK assets exist before compiling the CLI
+  logAlways(`SKIP_SDK_BUILD=${process.env.SKIP_SDK_BUILD}`)
+  if (process.env.SKIP_SDK_BUILD !== 'true') {
+    log('Building SDK dependencies...')
+    runCommand('bun', ['run', '--cwd', '../sdk', 'build'], {
+      cwd: cliRoot,
+      env: process.env,
+    })
+  } else {
+    logAlways('Skipping SDK build (SKIP_SDK_BUILD=true)')
+  }
+  
+  // Ensure SDK assets exist before compiling the CLI
   if (process.env.SKIP_SDK_BUILD !== 'true') {
     log('Building SDK dependencies...')
     runCommand('bun', ['run', '--cwd', '../sdk', 'build'], {
